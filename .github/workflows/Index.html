@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEBPVZ - Plants vs Zombies 2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: linear-gradient(to bottom right, #0a0a0a, #1a1a1a, #0a0a0a);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Home Page Styles */
+        .home-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 24px;
+            position: relative;
+        }
+
+        .bg-effect {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .bg-effect-1 {
+            top: 80px;
+            left: 40px;
+            width: 128px;
+            height: 128px;
+            background: #22c55e;
+            animation: pulse 2s infinite;
+        }
+
+        .bg-effect-2 {
+            bottom: 80px;
+            right: 40px;
+            width: 160px;
+            height: 160px;
+            background: #10b981;
+            animation: pulse 2s infinite 0.7s;
+        }
+
+        .bg-effect-3 {
+            top: 50%;
+            left: 33%;
+            width: 96px;
+            height: 96px;
+            background: #84cc16;
+            animation: pulse 2s infinite 0.3s;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.1; }
+            50% { opacity: 0.15; }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 64px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .title-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .icon {
+            width: 40px;
+            height: 40px;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            font-size: 72px;
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+
+        .web-text {
+            background: linear-gradient(to right, #4ade80, #34d399, #a3e635);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .pvz-text {
+            background: linear-gradient(to right, #fbbf24, #fb923c, #ef4444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #9ca3af;
+            font-size: 20px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .game-card-container {
+            position: relative;
+            z-index: 10;
+            max-width: 448px;
+            width: 100%;
+        }
+
+        .game-card {
+            position: relative;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+
+        .card-glow {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, #d97706, #ea580c);
+            border-radius: 24px;
+            filter: blur(40px);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .game-card:hover .card-glow {
+            opacity: 0.4;
+        }
+
+        .card-content {
+            position: relative;
+            background: rgba(17, 24, 39, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid #374151;
+            border-radius: 24px;
+            padding: 32px;
+            transition: all 0.5s;
+        }
+
+        .game-card:hover .card-content {
+            border-color: rgba(251, 146, 60, 0.5);
+            transform: scale(1.02);
+            box-shadow: 0 20px 50px rgba(251, 146, 60, 0.2);
+        }
+
+        .status-dot {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #f59e0b;
+            animation: pulse 2s infinite;
+        }
+
+        .icon-box {
+            width: 80px;
+            height: 80px;
+            border-radius: 16px;
+            background: linear-gradient(to bottom right, #f59e0b, #ea580c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            transition: transform 0.5s;
+        }
+
+        .game-card:hover .icon-box {
+            transform: scale(1.1);
+        }
+
+        .game-icon {
+            width: 40px;
+            height: 40px;
+            color: white;
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 12px;
+            transition: color 0.3s;
+        }
+
+        .game-card:hover h2 {
+            color: #fbbf24;
+        }
+
+        .description {
+            color: #9ca3af;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .play-button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #fbbf24;
+            font-weight: 500;
+        }
+
+        .arrow {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s;
+        }
+
+        .game-card:hover .arrow {
+            transform: translateX(8px);
+        }
+
+        .footer {
+            position: relative;
+            z-index: 10;
+            margin-top: 64px;
+            text-align: center;
+        }
+
+        .footer-text {
+            color: #4b5563;
+            font-size: 14px;
+        }
+
+        /* Game Page Styles */
+        .game-page {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: black;
+        }
+
+        .game-page.active {
+            display: block;
+        }
+
+        .exit-button {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid #374151;
+            border-radius: 9999px;
+            padding: 8px 16px;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .exit-button:hover {
+            background: #dc2626;
+            border-color: #ef4444;
+            transform: scale(1.05);
+        }
+
+        .exit-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .game-iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 48px;
+            }
+            
+            .subtitle {
+                font-size: 16px;
+            }
+            
+            .icon {
+                width: 32px;
+                height: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Home Page -->
+    <div id="home" class="home-container">
+        <div class="bg-effect bg-effect-1"></div>
+        <div class="bg-effect bg-effect-2"></div>
+        <div class="bg-effect bg-effect-3"></div>
+
+        <div class="header">
+            <div class="title-container">
+                <svg class="icon" style="color: #22c55e;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                </svg>
+                <h1>
+                    <span class="web-text">WEB</span><span class="pvz-text">PVZ</span>
+                </h1>
+                <svg class="icon" style="color: #a855f7; animation-delay: 0.5s;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M12 12h.01M12 12h.01M12 12h.01M12 12h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <p class="subtitle">Select your battlefield</p>
+        </div>
+
+        <div class="game-card-container">
+            <a href="#" class="game-card" onclick="startGame(); return false;">
+                <div class="card-glow"></div>
+                <div class="card-content">
+                    <div class="status-dot"></div>
+                    
+                    <div class="icon-box">
+                        <svg class="game-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+                        </svg>
+                    </div>
+                    
+                    <h2>Plants vs Zombies 2</h2>
+                    <p class="description">
+                        Travel through time! New plants, new zombies, and epic adventures await.
+                    </p>
+                    
+                    <div class="play-button">
+                        <span>Play Now</span>
+                        <svg class="arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="footer">
+            <p class="footer-text">Click the card to start playing</p>
+        </div>
+    </div>
+
+    <!-- Game Page -->
+    <div id="gamePage" class="game-page">
+        <a href="#" class="exit-button" onclick="exitGame(); return false;">
+            <svg class="exit-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            <span>Exit</span>
+        </a>
+        <iframe id="gameFrame" class="game-iframe" allowfullscreen allow="autoplay; fullscreen"></iframe>
+    </div>
+
+    <script>
+        function startGame() {
+            const gameHTML = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <base href="https://cdn.jsdelivr.net/gh/bubbls/UGS-Assets@main/gardenless/">
+  <title>PvZ2 Gardendless Online</title>
+  <script>
+  (function() {
+    const originalImage = window.Image;
+    window.Image = function() {
+      const img = new originalImage();
+      img.crossOrigin = 'anonymous';
+      return img;
+    };
+  })();
+  </script>
+  <meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1,minimum-scale=1,maximum-scale=1,minimal-ui=true" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="renderer" content="webkit" />
+  <meta name="force-rendering" content="webkit" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+  <meta name="msapplication-tap-highlight" content="no">
+  <meta name="full-screen" content="yes" />
+  <meta name="x5-fullscreen" content="true" />
+  <meta name="360-fullscreen" content="true" />
+  <meta name="x5-page-mode" content="app">
+  <link rel="stylesheet" type="text/css" href="style.f76d1.css" />
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
+  </style>
+</head>
+<body>
+  <div id="GameDiv" cc_exact_fit_screen="true">
+    <div id="Cocos3dGameContainer">
+      <canvas id="GameCanvas" oncontextmenu="event.preventDefault()" tabindex="99"></canvas>
+    </div>
+  </div>
+  <script src="src/polyfills.bundle.5adbf.js" charset="utf-8"></script>
+  <script src="src/system.bundle.543e6.js" charset="utf-8"></script>
+  <script src="src/import-map.4399c.json" type="systemjs-importmap" charset="utf-8"></script>
+  <script>
+    System.import('./index.bed7f.js').catch(function(err) { console.error(err); })
+  </script>
+  <script src="tmpPatch.js"></script>
+</body>
+</html>`;
+
+            document.getElementById('home').style.display = 'none';
+            document.getElementById('gamePage').classList.add('active');
+            document.getElementById('gameFrame').srcdoc = gameHTML;
+        }
+
+        function exitGame() {
+            document.getElementById('home').style.display = 'flex';
+            document.getElementById('gamePage').classList.remove('active');
+            document.getElementById('gameFrame').srcdoc = '';
+        }
+    </script>
+</body>
+</html>
